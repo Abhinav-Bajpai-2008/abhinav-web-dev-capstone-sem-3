@@ -1,0 +1,96 @@
+.delivery-burst {
+  position: relative;
+  width: 58px;
+  height: 42px;
+  flex: 0 0 58px;
+  display: inline-grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.delivery-burst-tiffin {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 27px;
+  transform-origin: center;
+  animation: tiffinBurst .75s cubic-bezier(.2,.8,.2,1) both;
+}
+.burst-tier {
+  position: absolute;
+  bottom: 1px;
+  left: 2px;
+  width: 20px;
+  height: 7px;
+  border: 1.5px solid #777A77;
+  border-radius: 2px;
+  background: #F5F4F0;
+}
+.burst-tier-top { bottom: 15px; }
+.burst-tier-bottom { bottom: 8px; background: #BFC2BE; }
+.burst-check {
+  position: absolute;
+  z-index: 4;
+  right: -6px;
+  bottom: -4px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--bg-stone);
+  border-radius: 50%;
+  background: #537D60;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  transform: scale(0);
+  animation: checkPop .4s .28s cubic-bezier(.2,1.5,.4,1) forwards;
+}
+.delivery-burst-web {
+  position: absolute;
+  z-index: 1;
+  top: 19px;
+  left: -15px;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,var(--bg-crimson));
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: webZipBurst .38s ease-out both;
+}
+.burst-spark {
+  position: absolute;
+  z-index: 3;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--bg-crimson);
+  opacity: 0;
+  animation: sparkBurst .55s .25s ease-out forwards;
+}
+.spark-one { top: 4px; right: 4px; }
+.spark-two { right: 0; bottom: 6px; }
+.spark-three { top: 8px; left: 7px; }
+
+@keyframes webZipBurst {
+  0% { transform: scaleX(0); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes tiffinBurst {
+  0% { transform: scale(.35) rotate(-18deg); opacity: 0; }
+  55% { transform: scale(1.16) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes checkPop { to { transform: scale(1); } }
+@keyframes sparkBurst {
+  0% { transform: translate(0,0) scale(.2); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translate(8px,-8px) scale(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-burst *,
+  .delivery-burst-web { animation: none !important; }
+  .burst-check { transform: scale(1); }
+}
